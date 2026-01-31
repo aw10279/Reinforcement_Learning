@@ -69,7 +69,7 @@ def episode(q_value):
             next_action = np.random.choice([action_ for action_, value_ in enumerate(values_) if value_ == np.max(values_)])
 
         # Sarsa update
-        q_value[state[0], state[1], action] += 
+        q_value[state[0], state[1], action] += \
             ALPHA * (REWARD + q_value[next_state[0], next_state[1], next_action] -
                      q_value[state[0], state[1], action])
         state = next_state
